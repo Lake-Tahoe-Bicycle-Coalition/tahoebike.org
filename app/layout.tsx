@@ -26,9 +26,6 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-/** Re-render at most every 5 minutes so admin edits show up without a deploy. */
-export const revalidate = 300;
-
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const settings = await getSettings();
 

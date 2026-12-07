@@ -33,8 +33,9 @@ function timeStatus(row: Timed, now: Date): "live" | "scheduled" | "expired" {
 
 /**
  * Each announcement's status for the list page's badges. The site shows only one banner:
- * the live announcement that started most recently (components/announcement-banner.tsx via
- * getActiveAnnouncement), so any other live one is `hidden` rather than `live`.
+ * the live announcement that started most recently (components/announcement-banner.tsx,
+ * picked in the browser by components/scheduled-content.tsx), so any other live one is
+ * `hidden` rather than `live`.
  */
 export function announcementStatuses(rows: Timed[], now: Date): Map<string, AnnouncementStatus> {
   let shown: Timed | null = null;

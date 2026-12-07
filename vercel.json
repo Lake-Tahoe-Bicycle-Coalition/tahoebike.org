@@ -2,5 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "sh scripts/vercel-build.sh",
   "regions": ["sfo1"],
-  "crons": [{ "path": "/api/cron/constant-contact", "schedule": "17 13 * * 1" }]
+  "crons": [
+    { "path": "/api/cron/constant-contact", "schedule": "17 13 * * 1" },
+    { "path": "/api/cron/refresh-pages", "schedule": "5 8 * * *" }
+  ]
 }
