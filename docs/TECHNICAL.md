@@ -138,8 +138,16 @@ How it fits together:
 - **Images** upload from the browser straight to Vercel Blob using a short-lived token from
   `app/api/admin/upload/route.ts` (admins only, images only, 10 MB max). Without
   `BLOB_READ_WRITE_TOKEN` the image fields still accept a pasted URL or a `/images/...` path.
-- **Freshness**: public pages are static and revalidate every five minutes; every admin save
-  also purges the affected pages (`lib/admin/revalidate.ts`), so edits show at once.
+- **Freshness**: public pages are static and re-render only when something changes: a
+  deploy rebuilds them, every admin save purges the affected pages (`lib/admin/revalidate.ts`),
+  and a daily cron just after midnight Pacific (`app/api/cron/refresh-pages`) purges the
+  whole site. There is no time-based revalidation, to keep the site within the Vercel Hobby
+  plan's Active CPU allowance (4 hours per 30 days).
+- **Scheduled content**: the page carries every announcement and event that has not ended,
+  with its start and end times, and `components/scheduled-content.tsx` shows or hides them
+  in the browser at the exact minute, so a banner scheduled for 9am appears at 9am on a page
+  rendered the night before. The nightly purge then drops ended items from the HTML. This
+  relies on the visitor's clock, and visitors without JavaScript see the page as rendered.
 - **Constant Contact** (top of Settings): the newsletter signup forms add people to the
   lists they choose (`lib/constant-contact-lists.ts`) through Constant Contact's V3 API once
   an admin has clicked **Connect** there (`app/api/constant-contact/`,
@@ -185,8 +193,7 @@ How it fits together:
    V3 list ids, and `/admin/settings` shows whether each one exists in the account.
 8. Push to `main` to deploy production; every pull request gets a preview URL.
 
-`next build` prerenders every public page (they are static, revalidated every five
-minutes), so the build itself needs a reachable `DATABASE_URL`. On Vercel the Prisma
+`next build` prerenders every public page (they are static), so the build itself needs a reachable `DATABASE_URL`. On Vercel the Prisma
 Postgres integration provides it to build steps as well; anywhere else (CI, a local
 `pnpm build`) point `DATABASE_URL` at a database with the schema applied. A failed
 query fails the build rather than deploying default content, and in production a failed

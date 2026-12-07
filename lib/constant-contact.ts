@@ -59,8 +59,12 @@ const DATE_KEYS = ["sentDate", "sent_date", "sentAt", "sent_at", "date", "schedu
 /** How long a slow Constant Contact response may hold up a page render. */
 const FETCH_TIMEOUT_MS = 8000;
 
-/** Hourly is plenty for a newsletter that goes out roughly monthly. */
-const REVALIDATE_SECONDS = 3600;
+/**
+ * Daily is plenty for a newsletter that goes out roughly monthly. The nightly cron
+ * (app/api/cron/refresh-pages) also refreshes it; this keeps /newsletter from re-rendering
+ * more often than that.
+ */
+const REVALIDATE_SECONDS = 86400;
 
 export function newsletterArchiveUrl(accountId: string, limit: number): string {
   const count = Number.isFinite(limit) && limit > 0 ? Math.floor(limit) : 6;

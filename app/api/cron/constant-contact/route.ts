@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { refreshConnection } from "@/lib/constant-contact-api";
+import { rejectUnauthorizedCron } from "@/lib/cron";
 
 /**
  * Weekly Vercel cron (vercel.json): refreshes the Constant Contact tokens so the refresh
@@ -7,14 +8,8 @@ import { refreshConnection } from "@/lib/constant-contact-api";
  * subscribes for months. Vercel sends `Authorization: Bearer $CRON_SECRET`.
  */
 export async function GET(request: Request): Promise<NextResponse> {
-  const secret = process.env.CRON_SECRET;
-  if (!secret) {
-    console.error("[cron] CRON_SECRET is not set; the Constant Contact refresh did not run.");
-    return NextResponse.json({ error: "CRON_SECRET is not set." }, { status: 503 });
-  }
-  if (request.headers.get("authorization") !== `Bearer ${secret}`) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
-  }
+  const rejection = rejectUnauthorizedCron(request, "the Constant Contact refresh");
+  if (rejection) return rejection;
 
   try {
     const result = await refreshConnection();
