@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SmartLink } from "@/components/smart-link";
 import { footerColumns } from "@/lib/navigation";
-import type { Settings } from "@/lib/settings";
+import { bikeMonthHref, type Settings } from "@/lib/settings";
 
 export function SiteFooter({ settings }: { settings: Settings }) {
   const social = [
@@ -12,7 +12,7 @@ export function SiteFooter({ settings }: { settings: Settings }) {
   return (
     <footer className="mt-16 bg-asphalt text-white">
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 md:grid-cols-4">
-        {footerColumns.map((column) => (
+        {footerColumns(bikeMonthHref(settings)).map((column) => (
           <nav key={column.heading} aria-label={column.heading}>
             <h2 className="mb-3 text-base text-safety">{column.heading}</h2>
             <ul className="space-y-2">

@@ -38,7 +38,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <AnnouncementBanner />
-        <SiteHeader />
+        <SiteHeader settings={settings} />
         <main id="main" className="flex-1">
           {children}
         </main>

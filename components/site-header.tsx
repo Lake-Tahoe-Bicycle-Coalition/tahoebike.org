@@ -3,6 +3,7 @@ import Link from "next/link";
 import { NavLink } from "@/components/nav-link";
 import { NavMenus } from "@/components/nav-menus";
 import { primaryNav } from "@/lib/navigation";
+import { bikeMonthHref, type Settings } from "@/lib/settings";
 
 /** The link to the page being viewed gets a solid yellow background (NavLink sets aria-current). */
 const linkClass =
@@ -10,7 +11,9 @@ const linkClass =
 /** A desktop menu heading whose dropdown holds the current page is marked the same way. */
 const currentSectionClass = "group-has-[[aria-current=page]]:bg-safety";
 
-export function SiteHeader() {
+export function SiteHeader({ settings }: { settings: Settings }) {
+  const nav = primaryNav(bikeMonthHref(settings));
+
   return (
     // A named view transition with no animation keeps the header perfectly still while the
     // page content changes (see ::view-transition-*(site-header) in app/globals.css).
@@ -55,7 +58,7 @@ export function SiteHeader() {
               </svg>
             </summary>
             <ul className="mt-2 space-y-1 border-t border-asphalt/10 pt-2">
-              {primaryNav.map((item) => (
+              {nav.map((item) => (
                 <li key={item.label}>
                   <NavLink link={item} className={`${linkClass} font-bold`} />
                   {item.children ? (
@@ -73,7 +76,7 @@ export function SiteHeader() {
           </details>
 
           <ul className="hidden items-center gap-1 md:flex">
-            {primaryNav.map((item) =>
+            {nav.map((item) =>
               item.children ? (
                 <li key={item.label} className="relative">
                   <details className="group">

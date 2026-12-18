@@ -43,7 +43,7 @@ re-implements that normalization. A retired path typed with a slash takes two ho
 | `?page_id=N` | 19 | `/?page_id=9` → `/about` |
 | `?p=N` | 19 | `/?p=690` → `/bike-kitchen` |
 | `?attachment_id=N` | 4 | `/?attachment_id=108` → `/join` |
-| Retired pages | 13 | `/projects` → `/programs` |
+| Retired pages | 12 | `/projects` → `/programs` |
 | Moved pages | 2 | `/programs/bike-kitchen` → `/bike-kitchen` |
 | Path aliases | 1 | `/newsletters` → `/newsletter` |
 | WordPress system paths | 9 | `/wp-login.php` → `/` |
@@ -56,7 +56,7 @@ page and go to the home page. Old upload URLs cover the images that were downloa
 `/public/images`, including WordPress's resized variants (`-150x150`), which all point at
 the full-size file.
 
-### Retired pages (13)
+### Retired pages (12)
 
 Pages that existed in WordPress and were not ported (see Q2 and Q12 in
 [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md)).
@@ -71,14 +71,19 @@ Pages that existed in WordPress and were not ported (see Q2 and Q12 in
 | `/sponsors` | `/join` |
 | `/where-to-ride` | `https://map.tahoebike.org/` |
 | `/volunteerdraft` | `/volunteer` |
-| `/bike-month-leaderboard` | `https://www.tahoebikemonth.org/` |
-| `/bike-month` | `https://www.tahoebikemonth.org/` |
-| `/bike-month-discounts` | `https://www.tahoebikemonth.org/` |
-| `/bike-month-prizes` | `https://www.tahoebikemonth.org/prizes` |
+| `/bike-month-leaderboard` | `/bike-month` |
+| `/bike-month-discounts` | `/bike-month` |
+| `/bike-month-prizes` | `/bike-month` |
 | `/home` | `/` |
 
 The last three come from the WordPress Redirection plugin, whose rules are not in the export;
 they were read from the live site on Sept 17 2026.
+
+The Bike Month paths pointed straight at `https://www.tahoebikemonth.org/` until Dec 2026, and
+so did `/bike-month`, which is now a page on this site. That site is offline outside the Bike
+Month season, so they now land on `/bike-month`, which links on to it while it is live (the
+“Bike Month site is live” setting in `/admin/settings`). WordPress page id 527
+(`/?page_id=527`) goes to `/bike-month` for the same reason.
 
 ### Moved pages (2)
 

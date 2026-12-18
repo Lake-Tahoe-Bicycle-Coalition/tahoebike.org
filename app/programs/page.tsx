@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { NewsletterSignupForm } from "@/components/newsletter-signup-form";
 import { ProgramCards, type ProgramCard } from "@/components/program-cards";
-import { getSettings } from "@/lib/settings";
+import { bikeMonthHref, getSettings, settingIsTrue } from "@/lib/settings";
 
 export const metadata: Metadata = {
   title: "Our Programs",
@@ -68,8 +68,8 @@ export default async function ProgramsPage() {
       title: "Tahoe Bike Month",
       blurb:
         "Our annual celebration of biking in Tahoe: ride bikes, win prizes, and attend events all month long.",
-      href: settings.bike_month_url,
-      linkLabel: "Visit Tahoe Bike Month",
+      href: bikeMonthHref(settings),
+      linkLabel: settingIsTrue(settings.bike_month_site_live) ? "Visit Tahoe Bike Month" : "About Tahoe Bike Month",
     },
   ];
 

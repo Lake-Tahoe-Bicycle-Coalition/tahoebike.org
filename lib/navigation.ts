@@ -9,7 +9,11 @@ export type NavItem = NavLink & {
   emphasis?: true;
 };
 
-export const primaryNav: NavItem[] = [
+/**
+ * The header menu. `bikeMonthHref` is where "Tahoe Bike Month" goes: the Bike Month site
+ * in season, this site's /bike-month page otherwise (bikeMonthHref() in lib/settings.ts).
+ */
+export const primaryNav = (bikeMonthHref: string): NavItem[] => [
   { label: "Join", href: "/join" },
   { label: "Volunteer", href: "/volunteer" },
   {
@@ -17,7 +21,7 @@ export const primaryNav: NavItem[] = [
     href: "/programs",
     indexLabel: "All Programs",
     children: [
-      { label: "Tahoe Bike Month", href: "https://www.tahoebikemonth.org/" },
+      { label: "Tahoe Bike Month", href: bikeMonthHref },
       { label: "Interactive Bike Map", href: "https://map.tahoebike.org/" },
       { label: "Printable Bike Map", href: "/print-bike-map" },
       { label: "Bike Kitchen", href: "/bike-kitchen" },
@@ -42,7 +46,7 @@ export const primaryNav: NavItem[] = [
 ];
 
 /** Footer link columns. Mirrors the WordPress footer layout. */
-export const footerColumns: { heading: string; links: NavLink[] }[] = [
+export const footerColumns = (bikeMonthHref: string): { heading: string; links: NavLink[] }[] => [
   {
     heading: "About",
     links: [
@@ -55,7 +59,7 @@ export const footerColumns: { heading: string; links: NavLink[] }[] = [
     heading: "Resources",
     links: [
       { label: "Interactive Bike Map", href: "https://map.tahoebike.org/" },
-      { label: "Bike Month", href: "https://www.tahoebikemonth.org/" },
+      { label: "Bike Month", href: bikeMonthHref },
       { label: "Bike Safety", href: "/bike-safety" },
       { label: "Bike Valet", href: "/bike-valet" },
     ],
@@ -77,6 +81,7 @@ export const publicPaths = [
   "/join",
   "/volunteer",
   "/programs",
+  "/bike-month",
   "/bike-kitchen",
   "/bike-valet",
   "/bike-racks",

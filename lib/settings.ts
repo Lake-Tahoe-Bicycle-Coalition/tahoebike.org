@@ -41,6 +41,12 @@ export const SETTING_DEFAULTS = {
   // Other properties and social
   map_url: "https://map.tahoebike.org/",
   bike_month_url: "https://www.tahoebikemonth.org/",
+  /**
+   * "true" while the Bike Month site above is up (roughly May to early July). It is taken
+   * offline for the rest of the year to save on hosting, and Bike Month links then go to
+   * the /bike-month page on this site instead. See bikeMonthHref() below.
+   */
+  bike_month_site_live: "false",
   facebook_url: "https://www.facebook.com/laketahoebicyclecoalition",
   instagram_url: "https://www.instagram.com/tahoebike/",
 
@@ -83,4 +89,15 @@ export const getSettings = cache(
 
 export function settingIsTrue(value: string): boolean {
   return ["true", "1", "yes", "on"].includes(value.trim().toLowerCase());
+}
+
+/** This site's own Tahoe Bike Month page, which stands in for the Bike Month site off-season. */
+export const BIKE_MONTH_PATH = "/bike-month";
+
+/**
+ * Where "Tahoe Bike Month" links go: the Bike Month site while it is live, and this site's
+ * /bike-month page for the rest of the year (the Bike Month site is offline then).
+ */
+export function bikeMonthHref(settings: Pick<Settings, "bike_month_url" | "bike_month_site_live">): string {
+  return settingIsTrue(settings.bike_month_site_live) ? settings.bike_month_url : BIKE_MONTH_PATH;
 }

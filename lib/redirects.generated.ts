@@ -232,7 +232,7 @@ export const pageIdRedirects: ReadonlyArray<readonly [id: number, destination: s
   [274, "/contact"],
   [291, "/contact"],
   [342, "/bike-valet"],
-  [527, "https://www.tahoebikemonth.org/"],
+  [527, "/bike-month"], // hand-edited Dec 2026: was https://www.tahoebikemonth.org/, which is offline off-season
   [636, "/print-bike-map"],
   [666, "/bike-racks"],
   [690, "/bike-kitchen"],

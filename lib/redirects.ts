@@ -39,11 +39,14 @@ export const retiredPages: Readonly<Record<string, string>> = {
   "/sponsors": "/join",
   "/where-to-ride": "https://map.tahoebike.org/",
   "/volunteerdraft": "/volunteer",
-  "/bike-month-leaderboard": "https://www.tahoebikemonth.org/",
-  // Rules from the WordPress Redirection plugin (not part of the export; checked live Sept 17 2026).
-  "/bike-month": "https://www.tahoebikemonth.org/",
-  "/bike-month-discounts": "https://www.tahoebikemonth.org/",
-  "/bike-month-prizes": "https://www.tahoebikemonth.org/prizes",
+  // Bike Month paths land on this site's /bike-month page (app/bike-month), which links on to
+  // tahoebikemonth.org while that site is live. They pointed straight at tahoebikemonth.org
+  // until Dec 2026, but that site is offline outside the Bike Month season. /bike-month itself
+  // was one of them and is now a real page. The discounts, prizes and /home rules come from the
+  // WordPress Redirection plugin (not part of the export; checked live Sept 17 2026).
+  "/bike-month-leaderboard": "/bike-month",
+  "/bike-month-discounts": "/bike-month",
+  "/bike-month-prizes": "/bike-month",
   "/home": "/",
 };
 

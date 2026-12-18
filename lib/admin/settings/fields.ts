@@ -172,7 +172,13 @@ export const SETTING_FIELDS = {
     label: "Bike Month site",
     group: "Other properties and social",
     kind: "url",
-    help: "Linked from the Programs page.",
+    help: "The separate Tahoe Bike Month site, where people sign up and track rides. Links go here only while “Bike Month site is live” is on.",
+  },
+  bike_month_site_live: {
+    label: "Bike Month site is live",
+    group: "Other properties and social",
+    kind: "boolean",
+    help: "Turn on when the Bike Month site is switched on for the season, and off when it is taken down. While off, Bike Month links in the menu, footer and Programs page go to this site’s own Bike Month page instead.",
   },
   facebook_url: {
     label: "Facebook page",
