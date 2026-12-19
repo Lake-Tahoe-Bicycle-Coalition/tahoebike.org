@@ -10,7 +10,7 @@ How to change alt text:
 
 Alt text on the old site existed only for sponsor logos and board headshots (the member's name); the rest was written during the migration from the image content and file names, so it needs a human check. Photo credits: none were shown on the old site and none were added (Q29).
 
-**62 image uses** (47 distinct files) across 11 sections; **34 unreferenced files** in public/images (last section).
+**67 image uses** (51 distinct files) across 12 sections; **34 unreferenced files** in public/images (last section).
 
 Thumbnails are relative links into public/images, so they render in GitHub and VS Code previews. Sizes are the committed files; next/image serves resized copies.
 
@@ -58,6 +58,16 @@ Thumbnails are relative links into public/images, so they render in GitHub and V
 | <img src="../public/images/2022/05/Charles-Nelson-1.jpg" width="120" alt=""> | `/images/2022/05/Charles-Nelson-1.jpg`<br>1800x2400, 389 KB | board member Charles Nelson via seed | _decorative_ (`alt=""`) | prisma/seed-data.json board[].photoUrl (BoardMember.photoUrl via prisma/seed.ts); rendered by components/board-roster.tsx:20 with alt "" |
 | <img src="../public/images/2022/05/Sara-Monson.jpeg" width="120" alt=""> | `/images/2022/05/Sara-Monson.jpeg`<br>1800x2400, 299 KB | board member Sara Monson via seed | _decorative_ (`alt=""`) | prisma/seed-data.json board[].photoUrl (BoardMember.photoUrl via prisma/seed.ts); rendered by components/board-roster.tsx:20 with alt "" |
 | <img src="../public/images/2026/04/ian-marten.jpg" width="120" alt=""> | `/images/2026/04/ian-marten.jpg`<br>1470x1815, 183 KB | board member Ian Marten via seed | _decorative_ (`alt=""`) | prisma/seed-data.json board[].photoUrl (BoardMember.photoUrl via prisma/seed.ts); rendered by components/board-roster.tsx:20 with alt "" |
+
+## /active-transportation-manager
+
+| Thumbnail | File | Used in | Alt text | Notes |
+|---|---|---|---|---|
+| <img src="../public/images/2026/12/bike-valet-2025-pines-corral.jpg" width="120" alt=""> | `/images/2026/12/bike-valet-2025-pines-corral.jpg`<br>1600x1200, 584 KB | app/active-transportation-manager/page.tsx:20 | Hundreds of bikes parked in a Bike Valet corral under tall pines, beside a yellow Lake Tahoe Bicycle Coalition tent | Open Graph share image (`pageMetadata({ image })`); the alt is the og:image:alt tag |
+| <img src="../public/images/2026/12/bike-kitchen-2026-mechanics.jpg" width="120" alt=""> | `/images/2026/12/bike-kitchen-2026-mechanics.jpg`<br>2048x1536, 487 KB | app/active-transportation-manager/page.tsx:64 (`photos`) | Two smiling volunteer mechanics adjusting a bright green bike on a repair stand | rendered by app/active-transportation-manager/page.tsx:198 |
+| <img src="../public/images/2026/12/bike-kitchen-2026-repair-stand.jpg" width="120" alt=""> | `/images/2026/12/bike-kitchen-2026-repair-stand.jpg`<br>768x1024, 136 KB | app/active-transportation-manager/page.tsx:69 (`photos`) | Two people working together on a green bike clamped upside down in a repair stand at an outdoor Bike Kitchen | rendered by app/active-transportation-manager/page.tsx:198 |
+| <img src="../public/images/2026/12/bike-kitchen-2026-kings-beach.jpg" width="120" alt=""> | `/images/2026/12/bike-kitchen-2026-kings-beach.jpg`<br>1024x768, 200 KB | app/active-transportation-manager/page.tsx:74 (`photos`) | Volunteers repairing bikes on stands on a lawn under pine trees at a Kings Beach Bike Kitchen | rendered by app/active-transportation-manager/page.tsx:198 |
+| <img src="../public/images/2026/12/bike-valet-2025-pines-corral.jpg" width="120" alt=""> | `/images/2026/12/bike-valet-2025-pines-corral.jpg`<br>1600x1200, 584 KB | app/active-transportation-manager/page.tsx:122 | Hundreds of bikes parked in a Bike Valet corral under tall pines, beside a yellow Lake Tahoe Bicycle Coalition tent |  |
 
 ## /advocacy
 
