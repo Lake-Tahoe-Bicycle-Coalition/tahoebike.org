@@ -18,16 +18,20 @@ export const metadata: Metadata = {
       "Help the Lake Tahoe Bicycle Coalition hire a full-time Active Transportation Manager to grow Bike Valet, the Bike Kitchen, and bike safety education across the Tahoe Basin and Truckee.",
     path: "/active-transportation-manager",
     image: {
-      url: "/images/2026/12/bike-valet-2025-pines-corral.jpg",
-      alt: "Hundreds of bikes parked in a Bike Valet corral under tall pines, beside a yellow Lake Tahoe Bicycle Coalition tent",
+      url: "/images/2026/12/bike-valet-2023-volunteers.jpg",
+      alt: "Three smiling volunteers at a Free Bike Valet table under a blue canopy, with rows of parked bikes and tall pines behind them",
     },
   }),
   robots: { index: false, follow: false },
 };
 
-/** Memberful plan that collects gifts to this fund. */
-const MEMBERFUL_PLAN_ID = "150763";
-const GIFT_AMOUNTS = [50, 100, 250, 500, 1000];
+/**
+ * PayPal pay link for gifts to this fund (LTBC's hosted button MM3WSPZG69XS4). The donor
+ * enters the amount on PayPal's page, which offers PayPal, Venmo, Apple Pay, and card, and
+ * tags each payment with the item name "Active Transportation Manager". The pay link does
+ * not accept a prefilled amount, so the page has no preset gift buttons.
+ */
+const PAYPAL_GIFT_URL = "https://www.paypal.com/ncp/payment/MM3WSPZG69XS4";
 const LEGAL_NAME = "Lake Tahoe Bicycle Coalition";
 const EIN = "27-1448444";
 /** What donors write on the memo line or grant purpose. */
@@ -82,19 +86,13 @@ const timeline = [
   { when: "Winter 2027", what: "Fundraising and recruitment" },
   {
     when: "Summer 2027",
-    what: "Kicking off programs running year-round across the Tahoe Basin and Truckee",
+    what: "Kick-off year-round programming",
   },
-  { when: "2028", what: "A second full year of programs, and a long-term funding plan for the position" },
+  { when: "2028", what: "A second full year of programs, and a long-term funding plan" },
 ];
-
-function usd(amount: number) {
-  return `$${amount.toLocaleString("en-US")}`;
-}
 
 export default async function ActiveTransportationManagerPage() {
   const settings = await getSettings();
-  const checkoutUrl = settings.memberful_checkout_url;
-  const giftLink = (amount: number) => `${checkoutUrl}?plan=${MEMBERFUL_PLAN_ID}&price=${amount}`;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4">
@@ -120,12 +118,12 @@ export default async function ActiveTransportationManagerPage() {
         </div>
         <div className="relative aspect-3/2 min-w-0 overflow-hidden rounded-lg">
           <Image
-            src="/images/2026/12/bike-valet-2025-pines-corral.jpg"
-            alt="Hundreds of bikes parked in a Bike Valet corral under tall pines, beside a yellow Lake Tahoe Bicycle Coalition tent"
+            src="/images/2026/12/bike-valet-2023-volunteers.jpg"
+            alt="Three smiling volunteers at a Free Bike Valet table under a blue canopy, with rows of parked bikes and tall pines behind them"
             fill
             priority
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-[center_70%]"
+            className="object-cover object-[center_45%]"
           />
         </div>
       </div>
@@ -213,20 +211,20 @@ export default async function ActiveTransportationManagerPage() {
           <div className="flex min-w-0 flex-col gap-4">
             <h3>A shared regional investment</h3>
             <p>
-              The position serves the whole region, so the region is funding it together. Tahoe
-              Regional Planning Agency, El Dorado County, Town of Truckee, and Barton Health have
+              The position serves the whole region, so the region is funding it together. So far, the
+              Tahoe Regional Planning Agency, El Dorado County, Town of Truckee, and Barton Health have
               committed $105,000 over two years. North Tahoe Community Alliance and Lake Tahoe
               Visitors Authority are also funding Bike Valet operations.
             </p>
             <p>
-              Community gifts fund the rest, and show our partners that the people who live and ride
-              here want this.
+              Community gifts fund the rest, and show interest from the people who live and ride
+              here.
             </p>
             <h3 className="mt-4">Where the money goes</h3>
             <p>
-              Funds raised cover the manager’s pay and benefits along with the program expenses that
-              come with running Bike Valet, the Bike Kitchen, and school education across the
-              region.
+              Funds raised cover the manager’s pay and benefits along with some of the program
+              expenses that come with running Bike Valet, the Bike Kitchen, and school education
+              across the region.
             </p>
           </div>
           <div className="flex min-w-0 flex-col gap-4">
@@ -245,44 +243,20 @@ export default async function ActiveTransportationManagerPage() {
 
       <section id="give" aria-labelledby="give-heading" className="flex flex-col gap-4 pt-16">
         <h2 id="give-heading">Give to the Active Transportation Manager fund</h2>
-        <p className="max-w-3xl text-lg">
-          The Lake Tahoe Bicycle Coalition is a 501(c)(3) nonprofit, and donations are tax-deductible
-          to the extent allowed by law.
-        </p>
+        <div className="grid gap-10 lg:grid-cols-2">
+          <p className="text-lg">
+            The Lake Tahoe Bicycle Coalition is a 501(c)(3) nonprofit, and donations are
+            tax-deductible to the extent allowed by law.
+          </p>
+        </div>
         <div className="grid gap-x-8 gap-y-6 md:grid-cols-3">
           <section aria-labelledby="give-online-heading" className={`min-w-0 bg-neutral-100 ${giveCardClass}`}>
             <h3 id="give-online-heading">Give online</h3>
-            <ul className="flex flex-wrap gap-2" aria-label="Gift amounts">
-              {GIFT_AMOUNTS.map((amount) => (
-                <li key={amount}>
-                  <SmartLink href={giftLink(amount)} className="btn btn-primary px-4">
-                    {usd(amount)}
-                  </SmartLink>
-                </li>
-              ))}
-            </ul>
-            <form action={checkoutUrl} method="get" target="_blank">
-              <input type="hidden" name="plan" value={MEMBERFUL_PLAN_ID} />
-              <label htmlFor="atm-gift-amount" className="field-label">
-                Or another amount in USD
-              </label>
-              <div className="flex gap-3">
-                <input
-                  id="atm-gift-amount"
-                  type="number"
-                  name="price"
-                  min="1"
-                  step="0.01"
-                  inputMode="decimal"
-                  required
-                  className="field-input min-w-0"
-                />
-                <button type="submit" className="btn btn-secondary shrink-0 cursor-pointer">
-                  Give
-                </button>
-              </div>
-            </form>
-            <p className="text-sm">Secure card checkout on Memberful, which opens in a new tab.</p>
+            <p>Give any amount with PayPal, Venmo, Apple Pay, or a credit or debit card.</p>
+            <SmartLink href={PAYPAL_GIFT_URL} className="btn btn-primary self-start">
+              Give now
+            </SmartLink>
+            <p className="text-sm">Secure checkout on PayPal in a new tab.</p>
           </section>
 
           <section aria-labelledby="give-check-heading" className={`min-w-0 ${giveCardClass}`}>

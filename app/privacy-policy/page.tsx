@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
  * stops doing something (a new form, an analytics script, a new embed), update the text
  * and this date together.
  */
-const LAST_UPDATED = { iso: "2026-10-26", label: "October 26, 2026" };
+const LAST_UPDATED = { iso: "2026-12-21", label: "December 21, 2026" };
 
 /** Privacy policies of the services this site loads in the browser or hands visitors to. */
 const POLICY_URLS = {
@@ -25,6 +25,7 @@ const POLICY_URLS = {
   constantContact: "https://www.constantcontact.com/legal/privacy-notice",
   google: "https://policies.google.com/privacy",
   memberful: "https://memberful.com/privacy-policy",
+  paypal: "https://www.paypal.com/us/legalhub/paypal/privacy-full",
   point: "https://www.pointapp.org/privacy-policy",
   resend: "https://resend.com/legal/privacy-policy",
   vercel: "https://vercel.com/legal/privacy-policy",
@@ -171,6 +172,14 @@ export default async function PrivacyPolicyPage() {
           <SmartLink href={POLICY_URLS.memberful}>Memberful&apos;s privacy policy</SmartLink>{" "}
           covers what you enter there.
         </p>
+        <p>
+          Gifts to the Active Transportation Manager fund are handled by PayPal instead. The Give now
+          button on that page takes you to a PayPal payment page, where you can pay with
+          PayPal, Venmo, Apple Pay, or a card. What you enter there is collected and processed by
+          PayPal, and this website never sees it.{" "}
+          <SmartLink href={POLICY_URLS.paypal}>PayPal&apos;s privacy statement</SmartLink> covers
+          what you enter there.
+        </p>
 
         <h2>Volunteer shifts</h2>
         <p>
@@ -246,7 +255,7 @@ export default async function PrivacyPolicyPage() {
           If you would like to see, correct, or delete anything you have sent us through this
           site, email {contactLink} and we will take care of it. To stop receiving the
           newsletter or volunteer emails, use the unsubscribe link in any message from us, or
-          email us. For information you have given Memberful, POINT, or Constant Contact
+          email us. For information you have given Memberful, PayPal, POINT, or Constant Contact
           directly, those services let you manage your own account, and we are happy to help.
         </p>
 

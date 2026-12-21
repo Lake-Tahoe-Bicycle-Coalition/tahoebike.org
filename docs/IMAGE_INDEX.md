@@ -10,7 +10,7 @@ How to change alt text:
 
 Alt text on the old site existed only for sponsor logos and board headshots (the member's name); the rest was written during the migration from the image content and file names, so it needs a human check. Photo credits: none were shown on the old site and none were added (Q29).
 
-**67 image uses** (51 distinct files) across 12 sections; **34 unreferenced files** in public/images (last section).
+**67 image uses** (51 distinct files) across 12 sections; **35 unreferenced files** in public/images (last section).
 
 Thumbnails are relative links into public/images, so they render in GitHub and VS Code previews. Sizes are the committed files; next/image serves resized copies.
 
@@ -63,11 +63,11 @@ Thumbnails are relative links into public/images, so they render in GitHub and V
 
 | Thumbnail | File | Used in | Alt text | Notes |
 |---|---|---|---|---|
-| <img src="../public/images/2026/12/bike-valet-2025-pines-corral.jpg" width="120" alt=""> | `/images/2026/12/bike-valet-2025-pines-corral.jpg`<br>1600x1200, 584 KB | app/active-transportation-manager/page.tsx:20 | Hundreds of bikes parked in a Bike Valet corral under tall pines, beside a yellow Lake Tahoe Bicycle Coalition tent | Open Graph share image (`pageMetadata({ image })`); the alt is the og:image:alt tag |
-| <img src="../public/images/2026/12/bike-kitchen-2026-mechanics.jpg" width="120" alt=""> | `/images/2026/12/bike-kitchen-2026-mechanics.jpg`<br>2048x1536, 487 KB | app/active-transportation-manager/page.tsx:64 (`photos`) | Two smiling volunteer mechanics adjusting a bright green bike on a repair stand | rendered by app/active-transportation-manager/page.tsx:198 |
-| <img src="../public/images/2026/12/bike-kitchen-2026-repair-stand.jpg" width="120" alt=""> | `/images/2026/12/bike-kitchen-2026-repair-stand.jpg`<br>768x1024, 136 KB | app/active-transportation-manager/page.tsx:69 (`photos`) | Two people working together on a green bike clamped upside down in a repair stand at an outdoor Bike Kitchen | rendered by app/active-transportation-manager/page.tsx:198 |
-| <img src="../public/images/2026/12/bike-kitchen-2026-kings-beach.jpg" width="120" alt=""> | `/images/2026/12/bike-kitchen-2026-kings-beach.jpg`<br>1024x768, 200 KB | app/active-transportation-manager/page.tsx:74 (`photos`) | Volunteers repairing bikes on stands on a lawn under pine trees at a Kings Beach Bike Kitchen | rendered by app/active-transportation-manager/page.tsx:198 |
-| <img src="../public/images/2026/12/bike-valet-2025-pines-corral.jpg" width="120" alt=""> | `/images/2026/12/bike-valet-2025-pines-corral.jpg`<br>1600x1200, 584 KB | app/active-transportation-manager/page.tsx:122 | Hundreds of bikes parked in a Bike Valet corral under tall pines, beside a yellow Lake Tahoe Bicycle Coalition tent |  |
+| <img src="../public/images/2026/12/bike-valet-2023-volunteers.jpg" width="120" alt=""> | `/images/2026/12/bike-valet-2023-volunteers.jpg`<br>1600x1674, 619 KB | app/active-transportation-manager/page.tsx:20 | Three smiling volunteers at a Free Bike Valet table under a blue canopy, with rows of parked bikes and tall pines behind them | Open Graph share image (`pageMetadata({ image })`); the alt is the og:image:alt tag |
+| <img src="../public/images/2026/12/bike-kitchen-2026-mechanics.jpg" width="120" alt=""> | `/images/2026/12/bike-kitchen-2026-mechanics.jpg`<br>2048x1536, 487 KB | app/active-transportation-manager/page.tsx:68 (`photos`) | Two smiling volunteer mechanics adjusting a bright green bike on a repair stand | rendered by app/active-transportation-manager/page.tsx:196 |
+| <img src="../public/images/2026/12/bike-kitchen-2026-repair-stand.jpg" width="120" alt=""> | `/images/2026/12/bike-kitchen-2026-repair-stand.jpg`<br>768x1024, 136 KB | app/active-transportation-manager/page.tsx:73 (`photos`) | Two people working together on a green bike clamped upside down in a repair stand at an outdoor Bike Kitchen | rendered by app/active-transportation-manager/page.tsx:196 |
+| <img src="../public/images/2026/12/bike-kitchen-2026-kings-beach.jpg" width="120" alt=""> | `/images/2026/12/bike-kitchen-2026-kings-beach.jpg`<br>1024x768, 200 KB | app/active-transportation-manager/page.tsx:78 (`photos`) | Volunteers repairing bikes on stands on a lawn under pine trees at a Kings Beach Bike Kitchen | rendered by app/active-transportation-manager/page.tsx:196 |
+| <img src="../public/images/2026/12/bike-valet-2023-volunteers.jpg" width="120" alt=""> | `/images/2026/12/bike-valet-2023-volunteers.jpg`<br>1600x1674, 619 KB | app/active-transportation-manager/page.tsx:120 | Three smiling volunteers at a Free Bike Valet table under a blue canopy, with rows of parked bikes and tall pines behind them |  |
 
 ## /advocacy
 
@@ -179,7 +179,8 @@ Nothing in app/, components/, the seeded rows or the icons references these. The
 | <img src="../public/images/2025/05/tmp_5888_5-3-2017_104036_.png" width="120" alt=""> | `/images/2025/05/tmp_5888_5-3-2017_104036_.png`<br>2179x1059 | 255 KB |
 | <img src="../public/images/2025/06/Tahoe-Brewfest-logo-2025-7.png" width="120" alt=""> | `/images/2025/06/Tahoe-Brewfest-logo-2025-7.png`<br>1080x1080 | 144 KB |
 | <img src="../public/images/2025/06/sports-ltd.webp" width="120" alt=""> | `/images/2025/06/sports-ltd.webp`<br>244x100 | 3 KB |
+| <img src="../public/images/2026/.DS_Store" width="120" alt=""> | `/images/2026/.DS_Store`<br>? | 6 KB |
 | <img src="../public/images/brand/ltbc-circle-512.png" width="120" alt=""> | `/images/brand/ltbc-circle-512.png`<br>512x512 | 185 KB |
 | <img src="../public/images/brand/ltbc-emblem.png" width="120" alt=""> | `/images/brand/ltbc-emblem.png`<br>2133x2132 | 153 KB |
 
-34 files, 4.20 MB in total.
+35 files, 4.20 MB in total.
