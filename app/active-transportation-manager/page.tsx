@@ -130,30 +130,33 @@ export default async function ActiveTransportationManagerPage() {
 
       <section aria-labelledby="why-heading" className="flex flex-col gap-4 pt-16">
         <h2 id="why-heading">Why now</h2>
+        {/* Headings wrap to different line counts; subgrid rows keep every paragraph's top aligned. */}
         <div className="grid gap-x-8 gap-y-6 md:grid-cols-3">
-          <div className="flex min-w-0 flex-col gap-4">
-            <h3>The paths are built</h3>
-            <p>
-              Tahoe and Truckee communities have invested millions of dollars in trails and bike
-              lanes. Getting full value from them takes more than pavement: people need the skills,
-              confidence, and encouragement to ride.
-            </p>
-          </div>
-          <div className="flex min-w-0 flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-4 md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-4">
             <h3>E-bikes changed who rides</h3>
             <p>
-              More people are riding, and many of them are young. Schools and parents are asking for
-              bike safety education. Washoe County already has a dedicated Safe Routes to School
-              coordinator, and this position brings that capacity to the rest of the region.
+              Kids are riding farther and faster than ever, often on e-bikes. Children ages 10–14
+              already have the highest rate of bike injuries that send them to the ER. Hands-on
+              lessons teach them to control their bikes, read traffic, and make safe choices before
+              a mistake turns into an injury. Kids in Washoe County have a dedicated Safe Routes to
+              School coordinator. Kids in Truckee and the rest of the Basin deserve the same.
             </p>
           </div>
-          <div className="flex min-w-0 flex-col gap-4">
-            <h3>A manager multiplies volunteers</h3>
+          <div className="flex min-w-0 flex-col gap-4 md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-4">
+            <h3>Our volunteers are ready to do more</h3>
             <p>
-              In 2025 a part-time seasonal coordinator helped us recruit 101 volunteers and grow Bike
-              Valet by 56%. In 2026 a part-time seasonal coordinator expanded the North Tahoe and
-              Truckee Bike Kitchens from 3 events to 8. A full-time manager would supercharge our
-              program growth and impact.
+              Volunteers run Bike Valet and the Bike Kitchen, and they show up when someone organizes
+              them. With just a part-time seasonal coordinator, we recruited 101 volunteers and grew
+              Bike Valet by 56% in 2025, then grew the North Tahoe and Truckee Bike Kitchens from 3
+              events to 8 in 2026. A full-time manager makes every volunteer hour go further.
+            </p>
+          </div>
+          <div className="flex min-w-0 flex-col gap-4 md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-4">
+            <h3>Our trails are busier than ever</h3>
+            <p>
+              Tahoe and Truckee have built miles of new trails and bike lanes, and more people are
+              using them. Safety lessons, fix-up events, and free bike parking help more people ride
+              them with confidence, and every bike trip is one less car in summer traffic.
             </p>
           </div>
         </div>
