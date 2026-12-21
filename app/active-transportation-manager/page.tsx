@@ -111,7 +111,7 @@ export default async function ActiveTransportationManagerPage() {
             For more than 20 years, the Lake Tahoe Bicycle Coalition’s
             volunteer-run programs have improved bicycle access across the
             region. Those programs now have more demand than volunteers alone
-            can meet. We are raising $100,000 a year for two years to hire a
+            can meet. We are raising $100,000 per year for two years to hire a
             full-time Active Transportation Manager who will grow Bike Valet,
             the Bike Kitchen, and bike safety education in schools across the
             Tahoe Basin and Truckee.
